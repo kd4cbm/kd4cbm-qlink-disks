@@ -1,8 +1,8 @@
 # Q-Link in VICE: the single D81 image
 
 The Ultimate's one-image disk set for the **VICE** emulator: the Q-Link client, both People Connection games disks,
-RabbitJack's Casino, Club Caribe and Super-Q on one 1581 image, with the REU store, no disk swaps. It is the
-Public Release Beta 1 build (`v1.0.0-beta.1`, set stamp `QLULT-24cf9da76`); the only difference from
+RabbitJack's Casino, Club Caribe, Super-Q and Puzzler on one 1581 image, with the REU store, no disk swaps. It is the
+Public Release Beta 2 build (`v1.0.0-beta.2`, set stamp `QLULT-11ccd7b2b`); the only difference from
 [`ultimate/qlink-ultimate-swiftlink-de00.d81`](../ultimate/) is the dial setting: VICE has no Hayes modem, so this client is
 **manual dial** (you press F1 at the modem screen) and VICE connects the emulated SwiftLink straight to the server.
 

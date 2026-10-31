@@ -5,14 +5,50 @@ public releases are `vMAJOR.MINOR.PATCH`, with `-beta.N` for pre-releases. Every
 a GitHub Release with the images and checksums.
 
 ## [Unreleased]
-- New: **`vice/`**, the Public Release Beta 1 D81 for the VICE emulator (`qlink-ultimate-vice.d81`, manual dial: press F1 at the
-  modem screen) and its pre-filled 2 MB REU image (`qlink-ultimate-vice-2mb.reu`), with the VICE settings in `vice/README.md`.
-  Same build and set stamp as `v1.0.0-beta.1` (`QLULT-24cf9da76`); only the dial setting differs from the Ultimate image.
-  Also attached to the `v1.0.0-beta.1` release page. Known issue: VICE 3.10 on macOS may not connect (Windows works).
-- Release page of `v1.0.0-beta.1` (no change to the tagged files): it now also carries the user-port set as one zip
-  (`kd4cbm-qlink-disks-userport-v1.0.0-beta.1.zip`: the seven D64s at the tag, `CONNECTING.md`, the Member's Guide, the
-  checksums) and is the **Latest** release, so the releases page leads every C64 to the current disks. The old `v1` release
-  (2026-10-19 set, before the main-menu freeze fix) stays as it was, marked superseded.
+- Nothing yet.
+
+## [v1.0.0-beta.2] - 2026-10-31 - Public Release Beta 2
+Puzzler arrives: the Q-Link word-puzzle game show, on the Ultimate D81 and in the user-port set. The server side went live on
+2026-10-31 (server rev15), so Puzzler is playable as soon as you have these disks.
+### Added
+- **Puzzler on the Ultimate D81** (`ultimate/` and `vice/`): hold C= and press F1 on People Connection for Super-Q, then
+  F7 > **Play Puzzler**. The Puzzler Lounge (chat, contestant design and trading, leader boards) and the studios (games for up to
+  four players, watchers welcome, private studios by name). No disk swaps. Moving between the lounge and a studio takes about
+  25 seconds.
+- **`qlink-puzzler.d64`** in the user-port set: the original Puzzler disk (Super-Q plus Puzzler, unchanged archive copy). Insert
+  it when Super-Q asks for its disk, then choose Play Puzzler from Super-Q's menu.
+- **`vice/`**: the D81 for the VICE emulator (manual dial) and its pre-filled 2 MB REU image, with the VICE settings in
+  `vice/README.md`. Added to the repository after the Beta 1 tag; now part of a release.
+### Changed
+- The Ultimate and VICE D81s: Puzzler's 1541 fast loader is replaced by one that reads the 1581 with the normal disk routines
+  (Puzzler's lounge and studio programs are unchanged). **Save Contestant Information** now checks that the new contestant file
+  fits before it replaces the old one; on a full disk it says "There is not enough room on the disk to save the contestants."
+  and leaves your saved contestants as they were (on the original disk a full disk lost them). The D81 has 12 blocks free.
+- The user-port set's README and checksums list `qlink-puzzler.d64`.
+### Fixed
+- Super-Q on the Ultimate and VICE D81s: screens outside the first video bank showed
+  garbage with this modem, because Super-Q's bank switching relied on the user-port driver. Super-Q's own screens never used
+  another bank, so nothing looked wrong before Puzzler; Puzzler's lounge does.
+### Unchanged
+- The client, games, casino and Club Caribe on the D81 are the Beta 1 build; only file positions changed to make room for Puzzler.
+  **Upgrading:** your account lives on your Beta 1 working copy, and a fresh copy of the new D81 starts without one. There is no
+  tool yet to move an account onto the new disk; until there is, you can register a new screen name on the new copy, and keep
+  your Beta 1 copy for your old one (it has everything except Puzzler).
+- The user-port D64s other than `qlink-puzzler.d64` are byte-identical to Beta 1.
+### Known issues
+- After Super-Q > Return to Q-Link (or leaving Puzzler), the main menu does not show the `C=+F1: Super-Q` line; C= + F1 still
+  works. Beta 1 promised a fix in this beta; it was not done in time.
+- VICE 3.10 on macOS may not connect to the server with the VICE settings (Windows works); still being looked into.
+
+Tested in VICE (1581, SwiftLink at `$DE00`, REU) against a copy of the server: sign-on, Super-Q, every Puzzler path (lounge,
+studios, a game, contestant trade, private studio, saving contestants, a refused save on a full disk, all the ways out), Club
+Caribe, the casino, Four in a Row between two D81 players. Built from the KD4CBM build tree `dev/reu-store` at `11ccd7b`
+(set stamp `QLULT-11ccd7b2b`).
+
+### After Beta 1 (no change to the Beta 1 tag)
+- The `v1.0.0-beta.1` release page also carries the user-port set as one zip and the VICE images, and was made the **Latest**
+  release so the releases page leads every C64 to the current disks. The old `v1` release (2026-10-19 set) stays as it was,
+  marked superseded.
 
 ## [v1.0.0-beta.1] - 2026-10-23 - Public Release Beta 1
 The first public release. For the Commodore 64 Ultimate: one D81 image with everything.
